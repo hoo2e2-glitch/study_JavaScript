@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>썸네일 이미지</title>
+</head>
+<body>
+  <form >
+    <div class="wrap">
+      <lable for="attch">
+        <div class="image"></div>
+      </lable>
+      <div class="cancel"></div>
+    </div>
+    <input type="file" id="attch">
+  </form>
+</body>
+<script>
+const input = document.querySelector("#attch")
+const thumbnail = document.querySelector(".image")
+const cancel = document.querySelector(".cancel")
+
+input.addEventListener("change", (e) => {
+  const reader = new FileReader()
+  reader.readAsDataURL(e.target.files[0])
+  reader.onload = (e) => {
+    cancel.style.display = "block"
+
+    if(e.target.result.includes("image")){
+      thumbnail.style.backgroundImg = `url('${e.target.result}')`
+    } else{
+      thumbnail.style.backgroundImg = `url('/day11/file/images/hihi.jpg')`
+    }
+  }
+})
+
+cancel.addEventListener("click", (e) => {
+input.value = "" 
+thumbnail.style.backgroundImg = `url('/day11/file/images/hihi.jpg')`
+cancel.style.display = "none"
+})
+
+</script>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>체크박스(장바구니)</title>
+</head>
+<body>
+  <div>
+    <label><input type="checkbox" value="선택1" /><span>선택 1</span></label>
+    <label><input type="checkbox" value="선택2" /><span>선택 2</span></label>
+    <label><input type="checkbox" value="선택3" /><span>선택 3</span></label>
+    <p id="result"></p>
+  </div>
+</body>
+<script>
+
+//checkbox 클릭
+// ↓
+//checked인가?
+//  YES → strong 생성 → result에 추가 → strong 기억
+//  NO  → 기억해둔 strong를 result에서 제거
+
+  //     // 실습: strong 태그로 변경
+  //     // 단 innerHTML은 사용 불가!
+  //     // document05.html을 참조!
+
+  const checkboxes = document.querySelectorAll("input[type='checkbox']")
+  const result = document.querySelector("#result")
+  
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener("click", (e) => {
+
+      // 실습: strong 태그로 변경
+      // 단 innerHTML은 사용 불가!
+      // document05.html을 참조!
+      if(e.target.checked){
+        result.innerText += e.target.value
+      }else{
+        result.innerText = result.innerText.replace(`${e.target.value}`, "")
+      }
+    })
+  })
+
+</script>
+</html>

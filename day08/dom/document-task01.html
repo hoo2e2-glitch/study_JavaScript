@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>클래스 이름을 이용한 선택</title>
+</head>
+<body>
+  <div>
+    <h1>클래스 이름을 이용한 선택</h1>
+    <ul>
+      <li class="item odd">첫번째아이템이에요.</li>
+      <li class="item even">두번째아이템이에요.</li>
+      <li class="item odd">세번째아이템이에요.</li>
+      <li class="item even">네번째아이템이에요.</li>
+      <li class="item odd">다섯번째아이템이에요.</li>
+    </ul>
+  </div>
+</body>
+<script>
+  const items = document.getElementsByClassName("item")
+  console.log(items)
+  // items[0].style.color = "green";
+
+  // 여러개 한번에 바꾸고 싶으면
+  // for(let i = 0; i < items.length; i++){
+  //   items[i].style.color = "blue";
+  // }
+
+  // 짝수는 글자색 녹색, 홀수는 글자색 핑크색으로 변경
+   HTMLAllCollection.prototype.forEach = Array.prototype.forEach
+
+     const colors = {
+     'odd': 'pink',
+     'even': 'green'
+   }
+
+  items.forEach((item) => {
+    item.style.color = colors[item.classList[1]]
+  })
+
+  // 배열이 아님!
+  // 이렇게 쓰면 X!!
+  // items[1][3].style.color = "green";
+  // items[0][2].style.color = "pink";
+
+  // 다른풀이방법
+  Array.from(items).forEach((item, index) => {
+  item.style.color = index % 2 === 0 ? "pink" : "green";
+});
+  
+</script>
+</html>

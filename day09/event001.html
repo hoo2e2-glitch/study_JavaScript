@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>연습2</title>
+</head>
+<body>
+  <h1 id="title">제목입니다</h1>
+  <button id="btn">클릭</button>
+  <p id="msg">기본 글자</p>
+  <ul>
+    <li>사과</li>
+    <li>바나나</li>
+    <li>딸기</li>
+  </ul>
+</body>
+  <script>
+    const items = document.querySelectorAll("li")
+
+    items.forEach((item) => {
+      item.addEventListener("click", () => {
+
+        items.forEach((li) => {
+          li.style.color = "black"
+        })
+          item.style.color = "pink"
+          alert(item.textContent)
+      })
+    })
+
+  </script>
+</html>

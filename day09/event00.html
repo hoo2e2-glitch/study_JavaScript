@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>연습</title>
+</head>
+<body>
+  <h1 id="title">제목입니다</h1>
+  <button id="btn">클릭</button>
+  <p id="msg">기본 글자</p>
+  <ul>
+    <li>사과</li>
+    <li>바나나</li>
+    <li>딸기</li>
+  </ul>
+</body>
+<script>
+  // JS 변수 이름 = 내가 붙이는 별명
+  // 가독성을 위해 HTML 의미와 맞춘다
+  // HTML에 있는 글자를 가져와서 콘솔에 출력
+  const h1 = document.getElementById("title");
+  // console.log(h1.innerText);
+
+  // 버튼을 클릭하면 <p> 글자를 "안녕하세요!"로 바꾸기
+  const btn = document.getElementById("btn")
+  const msg = document.getElementById("msg")
+
+  btn.addEventListener("click", () => {
+    msg.innerText = "안녕하세요.";
+  // 버튼 클릭 시 글자색: blue 글자크기: 20px
+    msg.style.color = "blue";
+    msg.style.fontSize = "20px";
+  })
+  
+  // li 전부 글자색을 green으로 바꿔보기
+  // ul(상자)로 li(상자 안 물건)안의 글자색을 변경할 순 없음!
+  // 글자색은 물건에 칠해야 정확!
+  // li 각각 직접 다룬다.
+  // items : 변수이름(정하기나름)
+  const items = document.querySelectorAll("li");
+
+  items.forEach((item) => {
+    item.style.color = "green";
+    item.addEventListener("click", () => {
+      item.style.color = "pink";
+    });
+  });
+
+  // 되지만 추천x
+  // 노가다 + 유지보수 지옥
+  // const item1 = document.querySelector("li");
+  // li 클릭하면 자기 자신만 색 바뀌기
+  // item1.addEventListener("click", () => {
+  //  item1.style.color = "pink";
+  // })
+
+  //forEach
+ items.forEach((item) => {
+   item.addEventListener("click", () => {
+    // 전부 블랙
+     items.forEach((li) => {
+      li.style.color = "balck";
+     });
+     // 클릭한 것만 핑크
+     item.style.color = "pink";
+    });
+ });
+
+ // if문 사용
+ items.forEach((item) => {
+  item.addEventListener("click", () => {
+
+    // 1. 일단 전부 검정
+    items.forEach((li) => {
+      li.style.color = "black";
+    });
+
+    // 2. 클릭한 것만 조건 처리
+    if (item.style.color !== "pink") {
+      item.style.color = "pink";
+    }
+  });
+});
+
+items.forEach((li) => {
+  li.addEventListener("click", () => {
+    if(li.style.color === "pink"){
+      li.style.color = "black";
+    }else {
+      li.style.color = "pink";
+    }
+  });
+  });
+
+// alert
+ items.forEach((li) => {
+   li.addEventListener("click", () => {
+     alert(li.textContent);
+   })
+ });
+
+ 
+
+  </script>
+</html>

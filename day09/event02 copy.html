@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>연습3</title>
+</head>
+<body>
+  <form action="#제출완료">
+    <div>
+      <label>
+        <span>아이디</span>
+        <input type="id" name="id" placeholder="아이디를 입력하세요"/>
+        <p id="id-result"></p>
+      </label>
+    </div>
+
+    <div>
+      <label>
+        <span>비밀번호</span>
+        <input type="password" name="pw" placeholder="비밀번호를 입력하세요"/>
+        <p id="pw-result"></p>
+      </label>
+    </div>
+    <button type="button">로그인</button>
+  </form>
+</body>
+<script>
+
+  //로그인 버튼 클릭
+  //   ↓
+  //아이디 있음? ── NO → 메시지 보여주고 끝(return)
+  //   ↓ YES
+  //비밀번호 있음? ── NO → 메시지 보여주고 끝(return)
+  //   ↓ YES
+  //로그인 성공 → 제출
+
+    // focus, blur를 사용하여 유효성 검사 
+    // focus가 되면 input의 border의 색상을 변경 + @
+    // blur가 되면 input의 border 색상을 삭제 + @
+
+    const id = document.querySelector("input[name='id']")
+    const idResult = document.querySelector("#id-result")
+
+    const pw = document.querySelector("input[name='pw']")
+    const pwResult = document.querySelector("#pw-result")
+
+    const btn = document.querySelector("button[type='button']")
+    const form = document.querySelector("form");
+
+    id.addEventListener("focus", () => {
+      id.style.border = "solid 2px blue"
+    })
+
+    id.addEventListener("blur", () => {
+      id.style.border = ""
+     
+    // if(!id.value) 같은 뜻
+    if(id.value === ""){
+      idResult.textContent = "아이디는 필수입니다."
+    }else{
+      idResult.textContent = ""
+    }
+    })  
+
+
+    pw.addEventListener("focus", () => {
+      pw.style.border = "solid 2px blue"
+    })
+
+    pw.addEventListener("blur", () => {
+      pw.style.border = ""
+     
+    // if(!id.value) 같은 뜻
+    if(pw.value === ""){
+      pwResult.textContent = "비밀번호는 필수입니다."
+    }else{
+      pwResult.textContent = ""
+    }
+    })      
+
+    btn.addEventListener("click", () => {
+
+      if(!id.value){
+        idResult.textContent = "아이디가 없습니다."
+        idResult.style.color = "red"
+        idResult.style.fontSize = "12px"
+        return
+      }
+      idResult.innerText = "멋진 아이디네요.";
+      idResult.style.color = "blue";
+
+      if(!pw.value){
+        pwResult.textContent = "비밀번호가 없습니다."
+        pwResult.style.color = "green"
+        pwResult.style.fontSize = "12px"
+        return
+      }
+      pwResult.innerText = "멋진 비밀번호네요.";
+      pwResult.style.color = "pink";
+      
+      // 이 폼을 진짜로 제출해라
+      form.submit();
+    })
+
+// 로그인 버튼 클릭
+// ↓
+// JS가 아이디 검사
+// ↓
+// JS가 비밀번호 검사
+// ↓
+// ✔ 다 통과함
+// ↓
+// form.submit() 실행
+  
+</script>
+</html>

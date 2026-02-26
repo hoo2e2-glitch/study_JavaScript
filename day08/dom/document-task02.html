@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=, initial-scale=1.0">
+  <title>name 속성을 이용한 선택</title>
+</head>
+<body>
+  <form action="#">
+    <h1>name 속성을 이용한 선택</h1>
+    <div>
+      <span>아이디</span>
+      <input type="text" name="id" value="hong1234">
+    </div>
+    <div>
+      <span>비밀번호</span>
+      <input type="text" name="password" value="1234">
+    </div>
+    <div>
+      <label>
+        <input type="checkbox" name="language" value="js">
+        <span>JS</span>
+      </label>
+      </div>
+    <div>
+      <label>
+        <input type="checkbox" name="language" value="python">
+        <span>Python</span>
+      </label>
+      </div>
+    <div>
+      <label>
+        <input type="checkbox" name="language" value="java">
+        <span>JAVA</span>
+      </label>
+    </div>
+  </form>
+</body>
+<script>
+  document.getElementsByName("id")[0].value = 
+    document.getElementsByName("id")[0].value.replace("1234", ""); // 빈문자열로 바꿔라/삭제
+  //다른풀이방법  
+  //const input = document.getElementsByName("id")[0];
+  //input.value = input.value.replace("1234", "");
+
+  //체크박스 전체 체크하기
+  const checkboxes = document.getElementsByName("language");
+  //getElementsByName은 NodeList를 주고
+  // NodeList는 forEach가 가능하다
+  // NodeList = checkboxes
+  // DOM이 여러 개의 HTML 요소를 묶어서 준 “목록”
+  //여러 개 있음
+  //번호(인덱스) 있음
+  //순서 있음
+  //배열 비슷한 객체 / 배열x
+  checkboxes.forEach((checkbox) => {
+   checkbox.checked = true;
+  })
+</script>
+</html>

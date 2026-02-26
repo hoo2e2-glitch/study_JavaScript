@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>출력 이벤트</title>
+</head>
+<body>
+  <form action="#제출완료">
+    <div>
+      <label>
+        <span>아이디</span>
+        <input type="id" name="id" placeholder="아이디를 입력하세요"/>
+        <p id="id-result"></p>
+      </label>
+    </div>
+
+    <div>
+      <label>
+        <span>비밀번호</span>
+        <input type="password" name="pw" placeholder="비밀번호를 입력하세요"/>
+        <p id="pw-result"></p>
+      </label>
+    </div>
+    <button type="button">로그인</button>
+  </form>
+</body>
+<script>
+  //입력(input)은 JS가 읽고,
+  //결과(p)는 JS가 써준다
+  // 수업에서는 보통:
+  // id → getElementById
+  // name / class → querySelector
+  //querySelector 안에는 CSS 선택자
+  // 태그이름[속성="값"]
+  // id -> #id
+  // class -> / .class
+  // ("input[name='id']")
+  const form =document.querySelector("form")
+  const id = document.querySelector("input[name='id']")
+  const password = document.querySelector("input[name='pw']")
+  
+  const button = document.querySelector("button[type='button']")
+  //“아이디 입력 결과를 화면에 보여주기 위해서”
+  //alert 대신 화면에 메시지 출력하려고 쓰는 거야
+  // 에러 발생
+  // JS는 어느 p인지 모름
+
+  // querySelector에서
+  // p를 선택하려면 CSS 규칙상 반드시 #를 붙여야 해
+  // id 속성 전용문법 // "#id-result"   // id가 id-result인 요소
+  const pwResult = document.querySelector("#pw-result") 
+  const idResult = document.querySelector("#id-result") 
+
+  button.addEventListener("click",(e) => {
+    // early return
+    // 아이디를 안썻다면
+    // 화면 보여주고 여기서 멈춰라
+    // 여기서 끝! 아래코드 보여주지마
+    // return 없으면 아이디 없이 로그인 됨
+    // 실제론 로그인 실패인데 성공처리 가능
+    if(!id.value){
+      idResult.innerText = "아이디가 없습니다.";
+      idResult.style.color = "red";
+      idResult.style.fontSize = "12px";
+      return
+    }
+    // id 있으면 통과 메세지
+    idResult.innerText = "멋진 아이디네요.";
+    idResult.style.color = "blue";
+
+    if(!pw.value){
+      pwResult.innerText = "비밀번호가 없습니다.";
+      pwResult.style.color = "green";
+      pwResult.style.fontSize = "12px";
+      return
+    }
+      pwResult.innerText = "비밀번호";
+      pwResult.style.color = "pink";
+
+      form.submit()
+
+  })
+
+  
+  
+</script>
+</html>
